@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "MrCode",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -38.1, "left": 205.8, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 60.3, "left": -204.2, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -74.4,
+      "left": 107.4,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 159.6,
+      "left": 291.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 244.8,
+      "left": 277.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 92.8,
+      "left": 437.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "gas1:VCC", "esp:3V3", "red", [ "v-39.3", "h71.81" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "v56.8", "h71.81" ] ],
+    [ "gas1:DOUT", "esp:35", "violet", [ "h0" ] ],
+    [ "gas1:AOUT", "esp:34", "gray", [ "h0" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:25", "blue", [ "v0" ] ],
+    [ "led1:C", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "v-1.2", "h-67.2", "h-235.39" ] ],
+    [ "led1:A", "esp:14", "orange", [ "v105.6", "h-312.19" ] ],
+    [ "lcd1:GND", "esp:GND.3", "black", [ "h0" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-220.8", "v67.3" ] ],
+    [ "lcd1:SDA", "esp:21", "purple", [ "h-278.4", "v0.2", "h-62.44" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-336", "v-105.3" ] ],
+    [ "esp:27", "dht1:SDA", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
